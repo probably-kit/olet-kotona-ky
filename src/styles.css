@@ -165,6 +165,26 @@ a:hover {
   margin-block-start: var(--space-6);
 }
 
+.service-list {
+  max-width: var(--prose-width);
+  margin-block: var(--space-3) var(--space-6);
+  padding-inline-start: var(--space-6);
+}
+
+.service-list li + li {
+  margin-block-start: var(--space-3);
+}
+
+.service-list li::marker {
+  color: var(--color-brown);
+}
+
+.service-plan-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
+}
+
 .plan-content {
   max-width: var(--prose-width);
 }

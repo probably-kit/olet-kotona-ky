@@ -6,6 +6,7 @@ import { About } from './pages/About'
 import { Contact } from './pages/Contact'
 import { Payment } from './pages/Payment'
 import { Plan } from './pages/Plan'
+import { Services } from './pages/Services'
 import { isLanguage, readRoute, redirectPath } from './routes'
 
 const languageKey = 'olet.lang'
@@ -46,6 +47,7 @@ export function App() {
     <Layout {...route}>
       <h1>{heading}</h1>
       {route.page === 'about' && <About lang={route.lang} />}
+      {route.page === 'services' && <Services lang={route.lang} />}
       {route.page === 'payment' && <Payment lang={route.lang} />}
       {route.page === 'plan' && <Plan lang={route.lang} />}
       {route.page === 'contact' && <Contact lang={route.lang} />}

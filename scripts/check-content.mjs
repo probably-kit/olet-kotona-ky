@@ -118,8 +118,15 @@ try {
 
     const aboutPath = `/${language}/about`
     const paymentPath = `/${language}/payment`
+    const servicesPath = `/${language}/services`
     assertRenderedPassages(aboutPath, renderMain(aboutPath), language, source, about)
     assertRenderedPassages(paymentPath, renderMain(paymentPath), language, source, [payment, objective])
+    const servicesMain = renderMain(servicesPath)
+    assertRenderedPassages(servicesPath, servicesMain, language, source, [serviceLead, ...serviceItems, planReference])
+    const serviceList = servicesMain.match(/<ul class="service-list">(.*?)<\/ul>/su)?.[1] ?? ''
+    assert.equal([...serviceList.matchAll(/<li><p class="passage"/gu)].length, 10, `${servicesPath} service item count`)
+    const planLink = servicesMain.match(/<a class="service-plan-link" href="([^"]+)"[^>]*>(.*?)<\/a>$/u)
+    assert.deepEqual(planLink?.slice(1), [`/${language}/omavalvonta`, escapeHtml(copy[language].pages.plan)])
 
     const [first, second, ...rest] = slices
     const altered = { ...first, text: `X${first.text.slice(1)}` }
