@@ -13,6 +13,11 @@ export function Services({ lang }: LocaleProps) {
       <Link className="service-plan-link" to={pagePath(lang, 'plan')}>
         {copy[lang].pages.plan}
       </Link>
+      <div className="service-photos">
+        <img className="page-photo" src="/photos/woodland.webp" alt="" width={504} height={625} loading="lazy" />
+        <img className="page-photo" src="/photos/baking.webp" alt="" width={833} height={625} loading="lazy" />
+        <img className="page-photo" src="/photos/lakeside.webp" alt="" width={480} height={632} loading="lazy" />
+      </div>
     </>
   )
 }

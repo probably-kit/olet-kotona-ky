@@ -2,5 +2,10 @@ import { ContactDetails } from '../components/ContactDetails'
 import type { LocaleProps } from '../routes'
 
 export function Contact({ lang }: LocaleProps) {
-  return <ContactDetails lang={lang} />
+  return (
+    <div className="contact-content">
+      <ContactDetails lang={lang} />
+      <img className="page-photo" src="/photos/house-decor.webp" alt="" width={1080} height={720} />
+    </div>
+  )
 }

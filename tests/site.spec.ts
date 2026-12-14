@@ -47,6 +47,34 @@ for (const lang of languages) {
   }
 }
 
+test('loads the supplied photos with the expected dimensions and decorative text alternatives', async ({ page }) => {
+  const photosByPage = {
+    '': ['kitchen'],
+    '/about': ['outdoor-portrait'],
+    '/services': ['woodland', 'baking', 'lakeside'],
+    '/contact': ['house-decor'],
+  }
+
+  for (const [suffix, names] of Object.entries(photosByPage)) {
+    await page.goto(`/en${suffix}`)
+    const photos = page.locator('main img')
+    await expect(photos).toHaveCount(names.length)
+    for (const [index, name] of names.entries()) {
+      const photo = photos.nth(index)
+      await expect(photo).toHaveAttribute('src', `/photos/${name}.webp`)
+      await expect(photo).toHaveAttribute('alt', '')
+      await photo.scrollIntoViewIfNeeded()
+      const { width, height } = await photo.evaluate(async (image) => {
+        if (!(image instanceof HTMLImageElement)) throw new TypeError('Expected an image element')
+        await image.decode()
+        return { width: image.naturalWidth, height: image.naturalHeight }
+      })
+      await expect(photo).toHaveAttribute('width', String(width))
+      await expect(photo).toHaveAttribute('height', String(height))
+    }
+  }
+})
+
 test('switches language in place, remembers it, and gives direct URLs precedence', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL(/\/fi$/u)

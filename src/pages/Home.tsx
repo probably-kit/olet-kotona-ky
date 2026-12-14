@@ -17,7 +17,14 @@ export function Home({ lang }: LocaleProps) {
           <Passage lang={lang} {...passages[lang].objective} />
           <CallLink lang={lang} />
         </div>
-        <img className="home-house" src="/house.webp" alt="" width={800} height={387} loading="lazy" />
+        <img
+          className="page-photo home-photo"
+          src="/photos/kitchen.webp"
+          alt=""
+          width={1080}
+          height={1080}
+          fetchPriority="high"
+        />
       </div>
       <div className="home-overview">
         <ServiceList lang={lang} overview />

@@ -169,8 +169,18 @@ a:hover {
   margin-block-start: var(--space-6);
 }
 
-.home-house {
-  display: none;
+.page-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--space-4);
+}
+
+.home-photo {
+  margin-block-start: var(--space-8);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 60%;
 }
 
 .home-overview {
@@ -188,6 +198,11 @@ a:hover {
 
 .passage + .passage {
   margin-block-start: var(--space-6);
+}
+
+.about-photo {
+  max-width: 20rem;
+  margin-block: var(--space-6);
 }
 
 .service-list {
@@ -209,6 +224,24 @@ a:hover {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-size);
+}
+
+.service-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-8);
+}
+
+.service-photos img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.contact-content {
+  display: grid;
+  align-items: start;
+  gap: var(--space-8);
 }
 
 .plan-content {
@@ -304,6 +337,10 @@ a:hover {
     column-gap: var(--space-6);
   }
 
+  .service-photos {
+    gap: var(--space-4);
+  }
+
   .site-footer .contact-details dl {
     display: flex;
     flex-wrap: wrap;
@@ -316,16 +353,29 @@ a:hover {
 }
 
 @media (min-width: 900px) {
-  .home-hero {
+  .home-hero,
+  .contact-content {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: center;
     gap: var(--space-12);
   }
 
-  .home-house {
-    display: block;
-    width: 100%;
-    height: auto;
+  .home-hero {
+    align-items: center;
+  }
+
+  .home-photo {
+    margin-block-start: 0;
+    aspect-ratio: 1;
+  }
+
+  .about-photo {
+    float: right;
+    width: 29%;
+    margin: 0 0 var(--space-6) var(--space-8);
+  }
+
+  .about-photo + .passage {
+    margin-block-start: var(--space-6);
   }
 }
