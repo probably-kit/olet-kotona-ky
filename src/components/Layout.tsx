@@ -28,7 +28,7 @@ export function Layout({ lang, page, children }: LayoutProps) {
       <main className="shell site-main" id="main-content" ref={mainRef} tabIndex={-1}>
         {children}
       </main>
-      <Footer lang={lang} />
+      <Footer lang={lang} page={page} />
     </div>
   )
 }

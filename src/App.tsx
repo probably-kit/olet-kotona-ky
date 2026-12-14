@@ -2,6 +2,8 @@ import { useLayoutEffect } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { Layout } from './components/Layout'
 import { copy, type Lang } from './i18n'
+import { Contact } from './pages/Contact'
+import { Plan } from './pages/Plan'
 import { isLanguage, readRoute, redirectPath } from './routes'
 
 const languageKey = 'olet.lang'
@@ -41,6 +43,8 @@ export function App() {
   return (
     <Layout {...route}>
       <h1>{heading}</h1>
+      {route.page === 'plan' && <Plan lang={route.lang} />}
+      {route.page === 'contact' && <Contact lang={route.lang} />}
     </Layout>
   )
 }

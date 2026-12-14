@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { URL } from 'node:url'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router'
 import { createServer } from 'vite'
 
 const languages = ['fi', 'en', 'ru']
@@ -24,6 +28,11 @@ if (planHash !== 'c3f77fe746fd5afc6d404aa2de282f8e58ac1c79564b1c9d11f6a459cded7a
   throw new Error('The self-monitoring plan differs from the original PDF.')
 }
 
+if (existsSync(new URL('../dist/index.html', import.meta.url))) {
+  const builtPlan = await readFile(new URL('../dist/omavalvontasuunnitelma.pdf', import.meta.url))
+  assert(plan.equals(builtPlan), 'The built self-monitoring plan differs from the original PDF.')
+}
+
 function assertPassages(language, source, slices) {
   const lines = source.toString('utf8').match(/[^\n]*\n|[^\n]+/gu)
   let next = 1
@@ -43,11 +52,17 @@ const approvedCopy = documentation.split('## Site-authored strings')[1].split('#
 const rows = [...approvedCopy.matchAll(/^\| (?!Key |---)([\w.]+) \| (.+) \| (.+) \| (.+) \|$/gmu)]
 
 const server = await createServer({
+  optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, hmr: false, watch: null },
 })
 try {
   const { copy, languageNames } = await server.ssrLoadModule('/src/i18n.ts')
   const { passages } = await server.ssrLoadModule('/src/passages.ts')
+  const { App } = await server.ssrLoadModule('/src/App.tsx')
+  const renderMain = (path) => {
+    const markup = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [path] }, createElement(App)))
+    return markup.match(/<main\b[^>]*>(.*?)<\/main>/su)?.[1] ?? ''
+  }
   assert.deepEqual(languageNames, { fi: 'Suomi', en: 'English', ru: 'Русский' })
   for (const [index, language] of languages.entries()) {
     const actualCopy = { ...copy[language] }
@@ -56,6 +71,22 @@ try {
       actualCopy[`pages.${page}`] = label
     }
     assert.deepEqual(actualCopy, Object.fromEntries(rows.map((row) => [row[1], row[index + 2]])))
+
+    const pdfMain = renderMain(`/${language}/omavalvonta`)
+    const { intro, view, download } = copy[language]
+    assert(pdfMain.includes(`<p>${intro}</p>`))
+    assert(pdfMain.includes(`<a href="/omavalvontasuunnitelma.pdf" hrefLang="fi">${view}</a>`))
+    assert(pdfMain.includes(`<a href="/omavalvontasuunnitelma.pdf" hrefLang="fi" download="">${download}</a>`))
+
+    const contactMain = renderMain(`/${language}/contact`)
+    for (const [label, value] of [
+      [copy[language].phone, '<a href="tel:+358407240126">040 724 0126</a>'],
+      [copy[language].email, '<a href="mailto:pippuriirina@gmail.com">pippuriirina@gmail.com</a>'],
+      [copy[language].address, 'Larumonkatu 16, 38700 Kankaanpää'],
+      [copy[language].id, '3668813-4'],
+    ]) {
+      assert(contactMain.includes(`<dt>${label}</dt><dd>${value}</dd>`))
+    }
 
     const { about, serviceLead, serviceItems, planReference, payment, objective } = passages[language]
     const slices = [...about, serviceLead, ...serviceItems, planReference, payment, objective]
