@@ -154,6 +154,17 @@ a:hover {
   outline-offset: -4px;
 }
 
+.passage {
+  max-width: var(--prose-width);
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.passage + .passage {
+  margin-block-start: var(--space-6);
+}
+
 .plan-content {
   max-width: var(--prose-width);
 }

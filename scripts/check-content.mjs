@@ -47,6 +47,29 @@ function assertPassages(language, source, slices) {
     `${language} source ranges must cover the original file byte for byte`)
 }
 
+function escapeHtml(text) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }
+  return text.replace(/[&<>"']/gu, (char) => entities[char])
+}
+
+function assertRenderedPassages(path, main, language, source, slices) {
+  const lines = source.toString('utf8').match(/[^\n]*\n|[^\n]+/gu).map(escapeHtml)
+  if (language === 'en') {
+    lines[19] = lines[19].replace('*lähihoitaja*', '<em>lähihoitaja</em>')
+    lines[28] = lines[28].replaceAll('&amp;quot;', '&quot;')
+    lines[38] = lines[38].replace('&amp;#39;', '&#x27;')
+    lines[72] = lines[72].replace('`', '')
+  }
+
+  const rendered = [...main.matchAll(/<p class="passage" data-passage-lang="(\w+)" data-passage-start="(\d+)" data-passage-end="(\d+)">(.*?)<\/p>/gsu)]
+  assert.equal(rendered.length, slices.length, `${path} passage count`)
+  for (const [index, { start, end }] of slices.entries()) {
+    assert.deepEqual(rendered[index].slice(1), [
+      language, String(start), String(end), lines.slice(start - 1, end).join(''),
+    ], `${path} rendered lines ${start}–${end}`)
+  }
+}
+
 const documentation = await readFile(new URL('../PLAN.md', import.meta.url), 'utf8')
 const approvedCopy = documentation.split('## Site-authored strings')[1].split('## Visual direction')[0]
 const rows = [...approvedCopy.matchAll(/^\| (?!Key |---)([\w.]+) \| (.+) \| (.+) \| (.+) \|$/gmu)]
@@ -92,6 +115,11 @@ try {
     const slices = [...about, serviceLead, ...serviceItems, planReference, payment, objective]
     const source = sources.get(language)
     assertPassages(language, source, slices)
+
+    const aboutPath = `/${language}/about`
+    const paymentPath = `/${language}/payment`
+    assertRenderedPassages(aboutPath, renderMain(aboutPath), language, source, about)
+    assertRenderedPassages(paymentPath, renderMain(paymentPath), language, source, [payment, objective])
 
     const [first, second, ...rest] = slices
     const altered = { ...first, text: `X${first.text.slice(1)}` }

@@ -2,7 +2,9 @@ import { useLayoutEffect } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { Layout } from './components/Layout'
 import { copy, type Lang } from './i18n'
+import { About } from './pages/About'
 import { Contact } from './pages/Contact'
+import { Payment } from './pages/Payment'
 import { Plan } from './pages/Plan'
 import { isLanguage, readRoute, redirectPath } from './routes'
 
@@ -43,6 +45,8 @@ export function App() {
   return (
     <Layout {...route}>
       <h1>{heading}</h1>
+      {route.page === 'about' && <About lang={route.lang} />}
+      {route.page === 'payment' && <Payment lang={route.lang} />}
       {route.page === 'plan' && <Plan lang={route.lang} />}
       {route.page === 'contact' && <Contact lang={route.lang} />}
     </Layout>
