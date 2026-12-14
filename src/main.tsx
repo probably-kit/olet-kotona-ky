@@ -1,11 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-
-const companyName = {
-  fi: 'Olet kotona Ky',
-  en: 'Olet kotona Ky',
-  ru: 'Olet kotona Ky',
-} satisfies Record<'fi' | 'en' | 'ru', string>
+import { BrowserRouter } from 'react-router'
+import { App } from './App'
+import './styles.css'
 
 const root = document.getElementById('root')
 
@@ -15,8 +12,8 @@ if (root === null) {
 
 createRoot(root).render(
   <StrictMode>
-    <main>
-      <h1>{companyName.fi}</h1>
-    </main>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 )
