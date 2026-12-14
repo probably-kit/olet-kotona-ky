@@ -1,0 +1,105 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { copy, languageNames } from '../src/i18n'
+import { languages, pagePath, pages } from '../src/routes'
+
+const pdfPath = '/omavalvontasuunnitelma.pdf'
+
+for (const lang of languages) {
+  for (const route of pages) {
+    const path = pagePath(lang, route)
+    const labels = copy[lang]
+    const heading = route === 'home' ? labels.hero : labels.pages[route]
+    const title = `${heading} – Olet kotona Ky`
+
+    test(`${path} serves localized metadata and fits mobile and desktop`, async ({ page, request }) => {
+      const response = await request.get(path)
+      expect(response.ok()).toBe(true)
+      const html = await response.text()
+      expect(html).toContain(`<html lang="${lang}">`)
+      expect(html).toContain(`<title>${title}</title>`)
+      expect(html).toContain(`name="description" content="${heading}. ${labels.description}"`)
+
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/u)?.[1] ?? ''
+      expect(new URL(canonical).pathname).toBe(path)
+      for (const alternate of [...languages, 'x-default'] as const) {
+        const href = new URL(pagePath(alternate === 'x-default' ? 'fi' : alternate, route), canonical)
+        expect(html).toContain(`rel="alternate" hrefLang="${alternate}" href="${href.href}"`)
+      }
+
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+      await expect(page).toHaveTitle(title)
+      await expect(page.locator('html')).toHaveAttribute('lang', lang)
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', page.url())
+      await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4)
+
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 900 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze()
+        expect(violations).toEqual([])
+      }
+    })
+  }
+}
+
+test('switches language in place, remembers it, and gives direct URLs precedence', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/fi$/u)
+  await page.goto('/fi/payment')
+  await page.getByRole('link', { name: languageNames.en, exact: true }).click()
+  await expect(page).toHaveURL(/\/en\/payment$/u)
+  await expect(page).toHaveTitle(`${copy.en.pages.payment} – Olet kotona Ky`)
+  await expect(page.getByRole('main')).toBeFocused()
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/en$/u)
+  await page.goto('/ru/contact')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.ru.pages.contact)
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/ru$/u)
+})
+
+test('supports the keyboard and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/en')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.keyboard.press('Tab')
+  const skip = page.getByRole('link', { name: copy.en.skip })
+  await expect(skip).toBeFocused()
+  await expect(skip).toHaveCSS('outline-width', '3px')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('main')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: `${copy.en.call} 040 724 0126` })).toBeFocused()
+  expect(await page.evaluate(() => document.getAnimations().filter(
+    ({ playState }) => playState === 'running',
+  ).length)).toBe(0)
+  expect(await page.locator('html').evaluate((element) => getComputedStyle(element).scrollBehavior)).toBe('auto')
+})
+
+test('offers the original Finnish PDF and a phone CTA', async ({ page, request }) => {
+  const original = await readFile(new URL('../content/Omavalvontasuunnitelma Olet kotona Ky.docx.pdf', import.meta.url))
+  const response = await request.get(pdfPath)
+  expect(response.ok()).toBe(true)
+  expect(response.headers()['content-type']).toContain('application/pdf')
+  expect(await response.body()).toEqual(original)
+
+  for (const lang of languages) {
+    await page.goto(pagePath(lang, 'home'))
+    await expect(page.getByRole('link', { name: `${copy[lang].call} 040 724 0126` }))
+      .toHaveAttribute('href', 'tel:+358407240126')
+    await page.goto(pagePath(lang, 'plan'))
+    await expect(page.getByRole('link', { name: copy[lang].view })).toHaveAttribute('href', pdfPath)
+    await expect(page.getByRole('link', { name: copy[lang].download })).toHaveAttribute('href', pdfPath)
+  }
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('link', { name: copy.ru.download }).click()
+  const download = await downloadPromise
+  expect(download.suggestedFilename()).toBe('omavalvontasuunnitelma.pdf')
+  const downloadedFile = await download.path()
+  expect(await readFile(downloadedFile)).toEqual(original)
+})
