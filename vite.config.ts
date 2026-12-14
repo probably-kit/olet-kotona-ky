@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { readRoute } from './src/routes'
 
 const planFile = 'omavalvontasuunnitelma.pdf'
 const planSource = fileURLToPath(new URL('./content/Omavalvontasuunnitelma Olet kotona Ky.docx.pdf', import.meta.url))
@@ -32,6 +33,22 @@ function selfMonitoringPlan(isBuild: boolean): Plugin {
 }
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), selfMonitoringPlan(command === 'build')],
+  plugins: [
+    react(),
+    selfMonitoringPlan(command === 'build'),
+    {
+      name: 'localized-preview',
+      configurePreviewServer(server) {
+        server.middlewares.use((request, _response, next) => {
+          const url = request.url ?? ''
+          const path = url.split('?')[0]
+          if (!path.endsWith('/') && readRoute(path)) {
+            request.url = `${path}/${url.slice(path.length)}`
+          }
+          next()
+        })
+      },
+    },
+  ],
   optimizeDeps: { entries: ['index.html'] },
 }))

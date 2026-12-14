@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { Navigate, useLocation } from 'react-router'
+import { Head } from './components/Head'
 import { Layout } from './components/Layout'
 import { copy, type Lang } from './i18n'
 import { About } from './pages/About'
@@ -29,8 +30,6 @@ export function App() {
 
   useLayoutEffect(() => {
     if (lang === undefined) return
-    document.documentElement.lang = lang
-
     try {
       window.localStorage.setItem(languageKey, lang)
     } catch {
@@ -44,6 +43,7 @@ export function App() {
 
   return (
     <Layout {...route}>
+      <Head {...route} />
       {route.page === 'home'
         ? <Home lang={route.lang} />
         : <h1>{copy[route.lang].pages[route.page]}</h1>}
