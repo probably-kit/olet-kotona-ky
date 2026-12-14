@@ -14,9 +14,9 @@ export function Services({ lang }: LocaleProps) {
         {copy[lang].pages.plan}
       </Link>
       <div className="service-photos">
-        <img className="page-photo" src="/photos/woodland.webp" alt="" width={504} height={625} loading="lazy" />
-        <img className="page-photo" src="/photos/baking.webp" alt="" width={833} height={625} loading="lazy" />
-        <img className="page-photo" src="/photos/lakeside.webp" alt="" width={480} height={632} loading="lazy" />
+        <img className="page-photo" src={`${import.meta.env.BASE_URL}photos/woodland.webp`} alt="" width={504} height={625} loading="lazy" />
+        <img className="page-photo" src={`${import.meta.env.BASE_URL}photos/baking.webp`} alt="" width={833} height={625} loading="lazy" />
+        <img className="page-photo" src={`${import.meta.env.BASE_URL}photos/lakeside.webp`} alt="" width={480} height={632} loading="lazy" />
       </div>
     </>
   )

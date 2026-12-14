@@ -1,7 +1,7 @@
 import { copy } from '../i18n'
 import type { LocaleProps } from '../routes'
 
-const planUrl = '/omavalvontasuunnitelma.pdf'
+const planUrl = `${import.meta.env.BASE_URL}omavalvontasuunnitelma.pdf`
 
 export function Plan({ lang }: LocaleProps) {
   const { intro, view, download } = copy[lang]

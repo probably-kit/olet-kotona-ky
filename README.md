@@ -28,6 +28,8 @@ The content check compares the locale strings and rendered passages against thei
 
 ## Static hosting
 
+The GitHub Pages workflow builds and publishes the site on pushes to `main`. The repository's Pages source must be set to **GitHub Actions**. The workflow reads the origin and base path from the repository's Pages settings.
+
 Set `VITE_SITE_ORIGIN` to the final HTTP or HTTPS origin in the build environment, or in a local `.env.production` file. For example, `VITE_SITE_ORIGIN=https://example.com`. Leave out paths, query strings, and fragments. The default generated origin is `http://localhost:4173` for local preview.
 
-Run `npm run build` and serve `dist/` at the site root. Enable directory indexes for localized paths and configure the host to resolve slashless requests to the matching directory's `index.html`, or redirect to the trailing-slash URL. Serve these generated pages before any SPA fallback to the root index, so direct loads receive localized metadata. Serve `/omavalvontasuunnitelma.pdf` as `application/pdf`.
+For a site mounted under a path, set `VITE_BASE_PATH` with leading and trailing slashes, such as `/olet-kotona-ky/`. The default is `/`. Run `npm run build` and serve `dist/` at that path. Enable directory indexes for localized paths and configure the host to resolve slashless requests to the matching directory's `index.html`, or redirect to the trailing-slash URL. Serve these generated pages before any SPA fallback to the root index, so direct loads receive localized metadata. Serve `omavalvontasuunnitelma.pdf` as `application/pdf`.

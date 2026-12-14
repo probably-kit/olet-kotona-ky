@@ -10,7 +10,7 @@ export function About({ lang }: LocaleProps) {
       <Passage lang={lang} {...first} />
       <img
         className="page-photo about-photo"
-        src="/photos/outdoor-portrait.webp"
+        src={`${import.meta.env.BASE_URL}photos/outdoor-portrait.webp`}
         alt=""
         width={469}
         height={625}

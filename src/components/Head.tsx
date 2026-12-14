@@ -10,7 +10,11 @@ interface HeadProps extends RouteProps {
 export function getPageHead({ lang, page, origin }: HeadProps) {
   const labels = copy[lang]
   const heading = page === 'home' ? labels.hero : labels.pages[page]
-  const url = (language: RouteProps['lang']) => new URL(pagePath(language, page), origin).href
+  const url = (language: RouteProps['lang']) => {
+    const path = pagePath(language, page)
+    const base = import.meta.env.BASE_URL
+    return new URL(base === '/' ? path : `${base.slice(0, -1)}${path}/`, origin).href
+  }
 
   return {
     title: `${heading} – ${contact.companyName}`,

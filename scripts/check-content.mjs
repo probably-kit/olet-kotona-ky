@@ -75,6 +75,7 @@ const approvedCopy = documentation.split('## Site-authored strings')[1].split('#
 const rows = [...approvedCopy.matchAll(/^\| (?!Key |---)([\w.]+) \| (.+) \| (.+) \| (.+) \|$/gmu)]
 
 const server = await createServer({
+  mode: 'production',
   optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, hmr: false, watch: null },
 })
@@ -98,8 +99,9 @@ try {
     const pdfMain = renderMain(`/${language}/omavalvonta`)
     const { intro, view, download } = copy[language]
     assert(pdfMain.includes(`<p>${intro}</p>`))
-    assert(pdfMain.includes(`<a href="/omavalvontasuunnitelma.pdf" hrefLang="fi">${view}</a>`))
-    assert(pdfMain.includes(`<a href="/omavalvontasuunnitelma.pdf" hrefLang="fi" download="">${download}</a>`))
+    const pdfPath = `${server.config.base}omavalvontasuunnitelma.pdf`
+    assert(pdfMain.includes(`<a href="${pdfPath}" hrefLang="fi">${view}</a>`))
+    assert(pdfMain.includes(`<a href="${pdfPath}" hrefLang="fi" download="">${download}</a>`))
 
     const contactMain = renderMain(`/${language}/contact`)
     for (const [label, value] of [

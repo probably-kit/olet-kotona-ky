@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { readRoute } from './src/routes'
 
 const planFile = 'omavalvontasuunnitelma.pdf'
@@ -32,7 +32,8 @@ function selfMonitoringPlan(isBuild: boolean): Plugin {
   }
 }
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, mode }) => ({
+  base: loadEnv(mode, process.cwd(), 'VITE_').VITE_BASE_PATH || '/',
   plugins: [
     react(),
     selfMonitoringPlan(command === 'build'),
@@ -42,7 +43,8 @@ export default defineConfig(({ command }) => ({
         server.middlewares.use((request, _response, next) => {
           const url = request.url ?? ''
           const path = url.split('?')[0]
-          if (!path.endsWith('/') && readRoute(path)) {
+          const base = server.config.base.slice(0, -1)
+          if (path.startsWith(`${base}/`) && !path.endsWith('/') && readRoute(path.slice(base.length))) {
             request.url = `${path}/${url.slice(path.length)}`
           }
           next()

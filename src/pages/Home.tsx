@@ -19,7 +19,7 @@ export function Home({ lang }: LocaleProps) {
         </div>
         <img
           className="page-photo home-photo"
-          src="/photos/kitchen.webp"
+          src={`${import.meta.env.BASE_URL}photos/kitchen.webp`}
           alt=""
           width={1080}
           height={1080}

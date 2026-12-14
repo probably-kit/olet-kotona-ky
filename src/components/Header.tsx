@@ -14,7 +14,7 @@ export function Header({ lang, page }: HeaderProps) {
       <div className="shell">
         <div className="header-top">
           <Link className="brand-link" to={pagePath(lang, 'home')}>
-            <img src="/brand.webp" alt="" width={324} height={212} />
+            <img src={`${import.meta.env.BASE_URL}brand.webp`} alt="" width={324} height={212} />
             {contact.companyName}
           </Link>
           <LanguageSwitcher lang={lang} page={page} />
