@@ -1,15 +1,20 @@
+import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { URL } from 'node:url'
+import { createServer } from 'vite'
 
-for (const language of ['fi', 'en', 'ru']) {
+const languages = ['fi', 'en', 'ru']
+const sources = new Map()
+for (const language of languages) {
   const source = await readFile(new URL(`../content/about.${language}.txt`, import.meta.url))
   const locale = JSON.parse(await readFile(new URL(`../src/locales/${language}.json`, import.meta.url), 'utf8'))
 
   if (typeof locale.source !== 'string' || !source.equals(Buffer.from(locale.source, 'utf8'))) {
     throw new Error(`The ${language} locale does not match content/about.${language}.txt byte for byte.`)
   }
+  sources.set(language, source)
 }
 
 const plan = await readFile(new URL('../content/Omavalvontasuunnitelma Olet kotona Ky.docx.pdf', import.meta.url))
@@ -17,4 +22,51 @@ const planHash = createHash('sha256').update(plan).digest('hex')
 
 if (planHash !== 'c3f77fe746fd5afc6d404aa2de282f8e58ac1c79564b1c9d11f6a459cded7a08') {
   throw new Error('The self-monitoring plan differs from the original PDF.')
+}
+
+function assertPassages(language, source, slices) {
+  const lines = source.toString('utf8').match(/[^\n]*\n|[^\n]+/gu)
+  let next = 1
+  for (const { start, end, text } of slices) {
+    assert(start === next && Number.isInteger(end) && end >= start && end <= lines.length,
+      `${language} source ranges must be contiguous and in order at line ${next}`)
+    assert(text === lines.slice(start - 1, end).join(''),
+      `${language} source text differs at lines ${start}–${end}`)
+    next = end + 1
+  }
+  assert(next === lines.length + 1 && source.equals(Buffer.from(slices.map(({ text }) => text).join(''), 'utf8')),
+    `${language} source ranges must cover the original file byte for byte`)
+}
+
+const documentation = await readFile(new URL('../PLAN.md', import.meta.url), 'utf8')
+const approvedCopy = documentation.split('## Site-authored strings')[1].split('## Visual direction')[0]
+const rows = [...approvedCopy.matchAll(/^\| (?!Key |---)([\w.]+) \| (.+) \| (.+) \| (.+) \|$/gmu)]
+
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false, watch: null },
+})
+try {
+  const { copy, languageNames } = await server.ssrLoadModule('/src/i18n.ts')
+  const { passages } = await server.ssrLoadModule('/src/passages.ts')
+  assert.deepEqual(languageNames, { fi: 'Suomi', en: 'English', ru: 'Русский' })
+  for (const [index, language] of languages.entries()) {
+    const actualCopy = { ...copy[language] }
+    delete actualCopy.pages
+    for (const [page, label] of Object.entries(copy[language].pages)) {
+      actualCopy[`pages.${page}`] = label
+    }
+    assert.deepEqual(actualCopy, Object.fromEntries(rows.map((row) => [row[1], row[index + 2]])))
+
+    const { about, serviceLead, serviceItems, planReference, payment, objective } = passages[language]
+    const slices = [...about, serviceLead, ...serviceItems, planReference, payment, objective]
+    const source = sources.get(language)
+    assertPassages(language, source, slices)
+
+    const [first, second, ...rest] = slices
+    const altered = { ...first, text: `X${first.text.slice(1)}` }
+    assert.throws(() => assertPassages(language, source, [altered, second, ...rest]), /source text differs/u)
+    assert.throws(() => assertPassages(language, source, [second, first, ...rest]), /must be contiguous/u)
+  }
+} finally {
+  await server.close()
 }
