@@ -107,9 +107,15 @@ a:hover {
 .brand-link {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-4);
   min-height: var(--target-size);
   color: var(--color-ink);
   font: 1.5rem/1.2 var(--font-heading);
+}
+
+.brand-link img {
+  width: 106px;
+  height: auto;
 }
 
 .link-list {
@@ -154,6 +160,25 @@ a:hover {
   outline-offset: -4px;
 }
 
+.home-hero h1,
+.home-hero .passage {
+  text-wrap: balance;
+}
+
+.home-hero .call-link {
+  margin-block-start: var(--space-6);
+}
+
+.home-house {
+  display: none;
+}
+
+.home-overview {
+  margin-block-start: var(--space-12);
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-gold);
+}
+
 .passage {
   max-width: var(--prose-width);
   margin: 0;
@@ -179,7 +204,8 @@ a:hover {
   color: var(--color-brown);
 }
 
-.service-plan-link {
+.service-plan-link,
+.home-services-link {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-size);
@@ -253,6 +279,13 @@ a:hover {
   font-weight: 700;
 }
 
+@media (360px <= width <= 600px) {
+  .main-nav .link-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 48rem) {
   :root {
     --shell-padding: 48px;
@@ -267,6 +300,7 @@ a:hover {
   }
 
   .main-nav .link-list {
+    justify-content: space-between;
     column-gap: var(--space-6);
   }
 
@@ -278,5 +312,20 @@ a:hover {
 
   .site-footer .contact-details dl div + div {
     margin-block-start: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .home-house {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }

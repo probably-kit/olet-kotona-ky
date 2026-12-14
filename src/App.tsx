@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { copy, type Lang } from './i18n'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
+import { Home } from './pages/Home'
 import { Payment } from './pages/Payment'
 import { Plan } from './pages/Plan'
 import { Services } from './pages/Services'
@@ -41,11 +42,11 @@ export function App() {
     return <Navigate to={redirectPath(pathname, pathname === '/' ? savedLanguage() : 'fi')} replace />
   }
 
-  const heading = route.page === 'home' ? copy[route.lang].hero : copy[route.lang].pages[route.page]
-
   return (
     <Layout {...route}>
-      <h1>{heading}</h1>
+      {route.page === 'home'
+        ? <Home lang={route.lang} />
+        : <h1>{copy[route.lang].pages[route.page]}</h1>}
       {route.page === 'about' && <About lang={route.lang} />}
       {route.page === 'services' && <Services lang={route.lang} />}
       {route.page === 'payment' && <Payment lang={route.lang} />}

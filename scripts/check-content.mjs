@@ -119,6 +119,16 @@ try {
     const aboutPath = `/${language}/about`
     const paymentPath = `/${language}/payment`
     const servicesPath = `/${language}/services`
+    const homePath = `/${language}`
+    const homeMain = renderMain(homePath)
+    assertRenderedPassages(homePath, homeMain, language, source, [objective, serviceLead, serviceItems[0]])
+    assert.deepEqual([...homeMain.matchAll(/<h1>(.*?)<\/h1>/gu)].map((match) => match[1]),
+      [escapeHtml(copy[language].hero)], `${homePath} hero heading`)
+    assert(homeMain.includes(`<a class="call-link" href="tel:+358407240126">${escapeHtml(copy[language].call)} 040 724 0126</a>`),
+      `${homePath} phone CTA`)
+    const homeServices = homeMain.match(/<a class="home-services-link" href="([^"]+)"[^>]*>(.*?)<\/a>/u)
+    assert.deepEqual(homeServices?.slice(1), [servicesPath, escapeHtml(copy[language].pages.services)],
+      `${homePath} services link`)
     assertRenderedPassages(aboutPath, renderMain(aboutPath), language, source, about)
     assertRenderedPassages(paymentPath, renderMain(paymentPath), language, source, [payment, objective])
     const servicesMain = renderMain(servicesPath)

@@ -13,7 +13,10 @@ export function Header({ lang, page }: HeaderProps) {
     <header className="site-header">
       <div className="shell">
         <div className="header-top">
-          <Link className="brand-link" to={pagePath(lang, 'home')}>{contact.companyName}</Link>
+          <Link className="brand-link" to={pagePath(lang, 'home')}>
+            <img src="/brand.webp" alt="" width={324} height={212} />
+            {contact.companyName}
+          </Link>
           <LanguageSwitcher lang={lang} page={page} />
         </div>
         <nav className="main-nav" aria-label={labels.nav}>
