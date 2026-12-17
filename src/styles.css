@@ -754,12 +754,16 @@ a:hover {
     margin-block-start: 0;
   }
 
-  .footer-content {
+  .footer-content:not(:has(> .contact-details)) {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }
 
 @media (min-width: 900px) {
+  .footer-content:has(> .contact-details) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.3fr);
+  }
+
   .contact-content {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

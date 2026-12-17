@@ -13,13 +13,14 @@ export function Footer({ lang, page }: RouteProps) {
             <img src={`${import.meta.env.BASE_URL}brand.webp`} alt="" width={324} height={212} />
             {contact.companyName}
           </Link>
-          {page !== 'contact' && <ContactDetails lang={lang} />}
+          {page !== 'contact' && <ContactDetails lang={lang} group="communication" />}
         </div>
         <ul className="footer-links">
           {pages.map((item) => (
             <li key={item}><Link to={pagePath(lang, item)}>{copy[lang].pages[item]}</Link></li>
           ))}
         </ul>
+        {page !== 'contact' && <ContactDetails lang={lang} group="business" />}
       </div>
     </footer>
   )
