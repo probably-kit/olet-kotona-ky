@@ -114,6 +114,8 @@ For each remaining task read PLAN.md, package.json, relevant sources in content/
 - Fully pill-shaped top navigation hover, expanded, current and active states matching Contact on both headers. Slide burgundy fill from left across header Contact on hover/focus-visible with subtle diagonal arrow movement, reverse on exit, respect reduced motion. No layout shifts. Preserve mobile navigation.
 - Verify npm run typecheck, lint, build, check:content and npm test. Commit PLAN.md and CSS as task 15: refine hero actions and navigation with a kitchen-inspired palette. Do not push.
 
+16. In src/styles.css give both home hero action links 24px horizontal padding on each side, retaining pill shape, height and unbroken phone label. Allow the pair to stack naturally when necessary. At very small widths only reduce padding as needed to fit Russian at 320px. Square mobile dropdown navigation rows including all active, hover, open and nested states below 1100px. Keep desktop navigation pills, Contact and other controls unchanged. Read PLAN.md, src/styles.css, src/components/Header.tsx, src/pages/Home.tsx. Preserve all client text. Run typecheck, lint, build, check:content and npm test. Commit only PLAN.md and src/styles.css as task 16: increase hero button padding and square mobile menu rows.
+
 ## Content issues for the client
 
 - FI 46, EN 55–56 and RU 59–60 list medication and insulin. The Finnish plan updated 3 December 2026 repeats this in §2 on page 3. Section 4 on page 7 says medication services are not currently offered pending qualifications and a responsible nurse. Do not silently remove, rewrite or publish the claim as resolved.

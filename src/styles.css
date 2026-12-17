@@ -263,7 +263,7 @@ a:hover {
   width: 100%;
   min-height: 56px;
   justify-content: space-between;
-  border-radius: 999px;
+  border-radius: 0;
   padding-inline: var(--space-2);
   font-size: var(--text-control);
 }
@@ -359,6 +359,7 @@ a:hover {
 
   .nav-control {
     min-height: var(--target-size);
+    border-radius: 999px;
     font-size: 1.0625rem;
     white-space: nowrap;
   }
@@ -920,6 +921,10 @@ a:hover {
   flex-wrap: wrap;
 }
 
+.hero-actions :is(.call-link, .home-services-link) {
+  padding-inline: var(--space-6);
+}
+
 .hero-actions .home-services-link {
   color: inherit;
   background: var(--color-slate);
@@ -1105,6 +1110,12 @@ a:hover {
   .hero-actions :is(.call-link, .home-services-link) {
     flex: 1 0 auto;
     width: auto;
+  }
+}
+
+@media (width < 330px) {
+  .hero-actions .call-link {
+    padding-inline: var(--space-4);
   }
 }
 
