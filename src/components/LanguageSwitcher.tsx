@@ -1,26 +1,25 @@
 import { Link } from 'react-router'
-import { copy, languageNames } from '../i18n'
+import { copy, languageNames, type Lang } from '../i18n'
 import { languages, pagePath, type RouteProps } from '../routes'
 
-type LanguageSwitcherProps = RouteProps
+interface LanguageSwitcherProps extends RouteProps {
+  open: boolean
+  onSelect: (language: Lang) => void
+}
 
-export function LanguageSwitcher({ lang, page }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ lang, page, open, onSelect }: LanguageSwitcherProps) {
   return (
-    <nav className="language-nav" aria-label={copy[lang].language}>
-      <ul className="link-list">
+    <div id="language-navigation" className="language-panel" hidden={!open}>
+      <ul className="panel-list" aria-label={copy[lang].language}>
         {languages.map((language) => (
           <li key={language}>
-            <Link
-              to={pagePath(language, page)}
-              lang={language}
-              hrefLang={language}
-              aria-current={lang === language ? 'page' : undefined}
-            >
+            <Link to={pagePath(language, page)} lang={language} hrefLang={language}
+              aria-current={lang === language ? 'true' : undefined} onClick={() => onSelect(language)}>
               {languageNames[language]}
             </Link>
           </li>
         ))}
       </ul>
-    </nav>
+    </div>
   )
 }
