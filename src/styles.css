@@ -272,7 +272,10 @@ a:hover {
 .nav-control:active,
 .nav-control[aria-current],
 .nav-control[data-current='true'],
-.nav-control[aria-expanded='true'],
+.nav-control[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--nav-hover) 50%, transparent);
+}
+
 .menu-toggle:hover {
   background: var(--nav-hover);
 }
@@ -611,6 +614,7 @@ a:hover {
 }
 
 .plan-links a {
+  white-space: nowrap;
   --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6'/%3E%3C/svg%3E");
 }
 
@@ -1056,10 +1060,8 @@ a:hover {
 .resource-links a {
   display: flex;
   height: 100%;
-  min-height: clamp(9rem, 20vw, 18rem);
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-4);
+  min-height: clamp(5rem, 8vw, 9rem);
+  align-items: center;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   border: 1px solid #e2e6ed60;
   border-radius: var(--space-4);
@@ -1069,11 +1071,6 @@ a:hover {
   font-size: clamp(1.15rem, 2vw, 1.65rem);
   line-height: 1.25;
   text-decoration: none;
-}
-
-.resource-number {
-  font: italic 400 clamp(2.5rem, 5.3vw, 5rem)/1 var(--font-heading);
-  letter-spacing: -0.05em;
 }
 
 @media (width >= 900px) {
@@ -1121,7 +1118,7 @@ a:hover {
 
 @media (width >= 1100px) {
   [data-page='home'] .site-header .nav-control:is(:hover, :active, [aria-current], [aria-expanded='true'], [data-current='true']) {
-    background: var(--color-slate);
+    background: color-mix(in srgb, var(--color-slate) 50%, transparent);
   }
 
   [data-page='home'] .nav-chevron {

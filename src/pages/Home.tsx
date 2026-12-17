@@ -57,16 +57,15 @@ export function Home({ lang }: LocaleProps) {
             <p className="section-label">{contact.companyName}</p>
             <h2>{titleLead}<em>{titlePlace}</em></h2>
           </div>
-          <ol className="resource-links">
-            {(['about', 'payment', 'plan'] as const).map((page, index) => (
+          <ul className="resource-links" role="list">
+            {(['about', 'payment', 'plan'] as const).map((page) => (
               <li key={page}>
                 <Link to={pagePath(lang, page)}>
-                  <span className="resource-number" aria-hidden="true">0{index + 1}</span>
                   <span>{labels.pages[page]} <span aria-hidden="true">↗</span></span>
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
     </>
