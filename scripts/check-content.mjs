@@ -124,7 +124,7 @@ try {
     const homePath = `/${language}`
     const homeMain = renderMain(homePath)
     assertRenderedPassages(homePath, homeMain, language, source, [objective, serviceLead, serviceItems[0]])
-    assert.deepEqual([...homeMain.matchAll(/<h1>(.*?)<\/h1>/gu)].map((match) => match[1]),
+    assert.deepEqual([...homeMain.matchAll(/<h1>(.*?)<\/h1>/gu)].map((match) => match[1].replace(/<\/?em>/gu, '')),
       [escapeHtml(copy[language].hero)], `${homePath} hero heading`)
     assert(homeMain.includes(`<a class="call-link" href="tel:+358407240126">${escapeHtml(copy[language].call)} 040 724 0126</a>`),
       `${homePath} phone CTA`)

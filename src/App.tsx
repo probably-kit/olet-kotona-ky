@@ -46,12 +46,22 @@ export function App() {
       <Head {...route} />
       {route.page === 'home'
         ? <Home lang={route.lang} />
-        : <h1>{copy[route.lang].pages[route.page]}</h1>}
-      {route.page === 'about' && <About lang={route.lang} />}
-      {route.page === 'services' && <Services lang={route.lang} />}
-      {route.page === 'payment' && <Payment lang={route.lang} />}
-      {route.page === 'plan' && <Plan lang={route.lang} />}
-      {route.page === 'contact' && <Contact lang={route.lang} />}
+        : (
+          <>
+            <header className="page-banner">
+              <div className="shell">
+                <h1>{copy[route.lang].pages[route.page]}</h1>
+              </div>
+            </header>
+            <div className="shell interior-content">
+              {route.page === 'about' && <About lang={route.lang} />}
+              {route.page === 'services' && <Services lang={route.lang} />}
+              {route.page === 'payment' && <Payment lang={route.lang} />}
+              {route.page === 'plan' && <Plan lang={route.lang} />}
+              {route.page === 'contact' && <Contact lang={route.lang} />}
+            </div>
+          </>
+        )}
     </Layout>
   )
 }

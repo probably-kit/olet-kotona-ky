@@ -53,7 +53,7 @@ for (const lang of languages) {
 
 test('loads the supplied photos with the expected dimensions and decorative text alternatives', async ({ page }) => {
   const photosByPage = {
-    '': ['kitchen'],
+    '': ['window', 'kitchen'],
     '/about': ['outdoor-portrait'],
     '/services': ['woodland', 'baking', 'lakeside'],
     '/contact': ['house-decor'],
