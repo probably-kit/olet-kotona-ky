@@ -35,9 +35,13 @@ for (const lang of languages) {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', page.url())
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4)
 
-      for (const width of [320, 1280]) {
+      for (const width of [320, 390, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 })
+        if (width === 320) {
+          await page.getByRole('button', { name: labels.nav }).click()
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        if (width === 390 || width === 768) continue
         const { violations } = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
           .analyze()
@@ -73,6 +77,38 @@ test('loads the supplied photos with the expected dimensions and decorative text
       await expect(photo).toHaveAttribute('height', String(height))
     }
   }
+})
+
+test('opens the mobile menu by keyboard, restores focus, and closes on navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/en')
+
+  const menu = page.getByRole('button', { name: copy.en.nav })
+  const navigation = page.getByRole('navigation', { name: copy.en.nav })
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await expect(navigation).toBeHidden()
+  await expect(page.locator('.home-photo')).toHaveCSS('animation-name', 'none')
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await expect(navigation).toBeVisible()
+  await expect(navigation).toHaveCSS('animation-name', 'none')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await navigation.getByRole('link', { name: copy.en.pages.about }).focus()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(navigation).toBeHidden()
+
+  await page.keyboard.press('Space')
+  await navigation.getByRole('link', { name: copy.en.pages.about }).click()
+  await expect(page).toHaveURL(/\/en\/about$/u)
+  await expect(page.getByRole('main')).toBeFocused()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await menu.click()
+  await page.goBack()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await expect(navigation).toBeHidden()
 })
 
 test('switches language in place, remembers it, and gives direct URLs precedence', async ({ page }) => {

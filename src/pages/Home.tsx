@@ -12,11 +12,7 @@ export function Home({ lang }: LocaleProps) {
   return (
     <>
       <div className="home-hero">
-        <div>
-          <h1>{labels.hero}</h1>
-          <Passage lang={lang} {...passages[lang].objective} />
-          <CallLink lang={lang} />
-        </div>
+        <h1>{labels.hero}</h1>
         <img
           className="page-photo home-photo"
           src={`${import.meta.env.BASE_URL}photos/kitchen.webp`}
@@ -25,6 +21,10 @@ export function Home({ lang }: LocaleProps) {
           height={1080}
           fetchPriority="high"
         />
+        <div className="home-intro">
+          <Passage lang={lang} {...passages[lang].objective} />
+          <CallLink lang={lang} />
+        </div>
       </div>
       <div className="home-overview">
         <ServiceList lang={lang} overview />
