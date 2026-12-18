@@ -1116,10 +1116,15 @@ a:hover {
 .home-resources,
 .page-banner {
   color: var(--color-paper);
-  background: linear-gradient(#25263175, #252631d9), url('/photos/birch.webp') center / cover, var(--color-slate);
+}
+
+.home-resources {
+  background: linear-gradient(#171924a8, #171924b8),
+    url('/photos/anne-nygard-OGSGDBvycwo.webp') center 37% / cover, var(--color-slate);
 }
 
 .page-banner {
+  background: linear-gradient(#25263175, #252631d9), url('/photos/birch.webp') center / cover, var(--color-slate);
   padding-block: clamp(2.5rem, 8vw, 8rem);
 }
 

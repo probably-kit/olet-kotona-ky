@@ -134,6 +134,8 @@ For each remaining task read PLAN.md, package.json, relevant sources in content/
 
 25. Read PLAN.md, src/styles.css, src/components/LanguageSwitcher.tsx and Header.tsx. Edit only LanguageSwitcher.tsx and styles.css. Replace language dropdown option fills on desktop and mobile with text-width underlines matching main menu. Reuse label styles for current aria-current=true, hover, pressed and focus-visible. Keep 2px currentColor line and left-to-right 220ms animation with reduced motion support. Preserve themes, row hit areas, keyboard focus, dividers, service navigation and copy. Run four gates and Playwright. Commit PLAN.md and these two files as task 25: underline language choices like main navigation.
 
+26. Read PLAN.md, src/styles.css and src/pages/Home.tsx. Encode user-supplied D:/stockimage/anne-nygard-OGSGDBvycwo-unsplash.jpg as public/photos/anne-nygard-OGSGDBvycwo.webp at up to 2200px wide, proportional, quality 85. In src/styles.css change only .home-resources background to this WebP, cover centered horizontally at 37% vertical position, with dark gradient #171924a8 to #171924b8 for white text. Keep interior .page-banner birch background, layout and copy. Verify four gates and Playwright. Commit PLAN.md, CSS and WebP as task 26: use cloudberry photo behind homepage links.
+
 ## Content issues for the client
 
 - FI 46, EN 55–56 and RU 59–60 list medication and insulin. The Finnish plan updated 3 December 2026 repeats this in §2 on page 3. Section 4 on page 7 says medication services are not currently offered pending qualifications and a responsible nurse. Do not silently remove, rewrite or publish the claim as resolved.
