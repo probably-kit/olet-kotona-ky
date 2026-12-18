@@ -1118,9 +1118,51 @@ a:hover {
   color: var(--color-paper);
 }
 
-.home-resources {
-  background: linear-gradient(#171924a8, #171924b8),
-    url('/photos/anne-nygard-OGSGDBvycwo.webp') center 37% / cover, var(--color-slate);
+@supports (grid-template-rows: subgrid) {
+  .site-layout[data-page='home'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    background: var(--color-slate);
+  }
+
+  .site-layout[data-page='home']::before {
+    grid-area: 3 / 1 / 5 / 2;
+    background: linear-gradient(#17192499, #171924a6 52%, #171924f7),
+      url('/photos/anne-nygard-OGSGDBvycwo.webp') center / cover, var(--color-slate);
+    pointer-events: none;
+    content: '';
+  }
+
+  .site-layout[data-page='home']::after {
+    grid-area: 2 / 1 / 3 / 2;
+    order: -1;
+    background: var(--color-linen);
+    pointer-events: none;
+    content: '';
+  }
+
+  [data-page='home'] .site-main {
+    display: grid;
+    grid-area: 1 / 1 / 4 / 2;
+    grid-template-rows: subgrid;
+  }
+
+  [data-page='home'] .site-footer {
+    grid-area: 4 / 1 / 5 / 2;
+    background: transparent;
+  }
+
+  .home-overview {
+    background: var(--color-linen);
+  }
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .home-resources {
+    background: linear-gradient(#17192499, var(--color-slate)),
+      url('/photos/anne-nygard-OGSGDBvycwo.webp') center / cover, var(--color-slate);
+  }
 }
 
 .page-banner {

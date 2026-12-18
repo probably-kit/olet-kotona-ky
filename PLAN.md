@@ -136,6 +136,8 @@ For each remaining task read PLAN.md, package.json, relevant sources in content/
 
 26. Read PLAN.md, src/styles.css and src/pages/Home.tsx. Encode user-supplied D:/stockimage/anne-nygard-OGSGDBvycwo-unsplash.jpg as public/photos/anne-nygard-OGSGDBvycwo.webp at up to 2200px wide, proportional, quality 85. In src/styles.css change only .home-resources background to this WebP, cover centered horizontally at 37% vertical position, with dark gradient #171924a8 to #171924b8 for white text. Keep interior .page-banner birch background, layout and copy. Verify four gates and Playwright. Commit PLAN.md, CSS and WebP as task 26: use cloudberry photo behind homepage links.
 
+27. Read PLAN.md, src/styles.css, src/components/Layout.tsx, src/pages/Home.tsx and src/components/Footer.tsx. Edit only src/styles.css for home page. Make a single continuous cloudberry background across .home-resources and .site-footer with no seam. Use home layout grid and main row subgrid, shared noninteractive background pseudo-element spanning rows 3 and 4 behind content, no change to document flow or hero. Use centered cover and dark navy overlay from about 60% at top to 65% at transition then 97% at footer bottom. Preserve white text contrast, layout, links, all copy and interior pages. Run four gates and Playwright. Commit PLAN.md and CSS as task 27: blend homepage footer into cloudberry background.
+
 ## Content issues for the client
 
 - FI 46, EN 55–56 and RU 59–60 list medication and insulin. The Finnish plan updated 3 December 2026 repeats this in §2 on page 3. Section 4 on page 7 says medication services are not currently offered pending qualifications and a responsible nurse. Do not silently remove, rewrite or publish the claim as resolved.
