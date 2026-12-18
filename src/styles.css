@@ -513,10 +513,37 @@ a:hover {
     position: relative;
   }
 
+  .language-toggle {
+    display: grid;
+    grid-template-columns: 20px max-content 20px;
+  }
+
+  .language-toggle .nav-chevron {
+    justify-self: center;
+    margin-inline: 0;
+  }
+
   .language-panel {
     position: absolute;
-    inset: calc(100% + var(--header-padding-block) + var(--header-border-width)) 0 auto auto;
-    min-width: 100%;
+    inset-block-start: calc(100% + var(--header-padding-block) + var(--header-border-width));
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: max-content;
+    overflow: hidden;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .language-panel .panel-list a {
+    justify-content: center;
+    padding-inline: var(--space-4);
+  }
+
+  [data-page='home'] .language-panel {
+    --nav-charcoal: var(--color-paper);
+    --nav-hover: var(--color-slate-hover);
+    --nav-border: rgb(255 254 253 / 18%);
+    --color-focus: var(--color-paper);
+    background: var(--color-ink);
   }
 }
 
