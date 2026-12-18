@@ -410,8 +410,27 @@ a:hover {
   .services-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.17fr);
-    gap: var(--space-6);
+    grid-template-rows: repeat(4, auto);
+    column-gap: var(--space-6);
     padding: var(--space-6) var(--shell-padding) var(--space-8);
+  }
+
+  .services-columns > div,
+  .services-columns .panel-list {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .services-columns > div {
+    grid-row: 1 / -1;
+  }
+
+  .services-columns .panel-list {
+    grid-row: 2 / -1;
+  }
+
+  .services-columns .panel-list > li {
+    display: grid;
   }
 
   .nav-section-label {
@@ -435,10 +454,6 @@ a:hover {
     font-size: 1.0625rem;
   }
 
-  .nav-contact-column {
-    display: block;
-  }
-
   .nav-contact-column small {
     display: block;
     color: #645e58;
@@ -447,6 +462,7 @@ a:hover {
 
   .nav-feature {
     display: block;
+    grid-row: 1 / -1;
     align-self: start;
     color: var(--nav-charcoal);
     font-weight: 700;
