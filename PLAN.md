@@ -132,6 +132,8 @@ For each remaining task read PLAN.md, package.json, relevant sources in content/
 
 24. Read PLAN.md, src/styles.css and src/components/LanguageSwitcher.tsx. Edit only src/styles.css for transparent language dropdown backgrounds. Use transparent background with blur(8px) brightness(45%) on desktop home and a 72% linen background with blur(8px) on desktop inner pages. Use a 90% slate highlight with white text on inner pages and retain translucent full-row highlights on home and mobile. Mobile inherits its navigation panel through transparency. Keep existing geometry. Provide an 88% themed color fallback for unsupported backdrop-filter. Preserve copy. Run four gates and Playwright, commit PLAN.md and CSS as task 24: make language menu backgrounds transparent.
 
+25. Read PLAN.md, src/styles.css, src/components/LanguageSwitcher.tsx and Header.tsx. Edit only LanguageSwitcher.tsx and styles.css. Replace language dropdown option fills on desktop and mobile with text-width underlines matching main menu. Reuse label styles for current aria-current=true, hover, pressed and focus-visible. Keep 2px currentColor line and left-to-right 220ms animation with reduced motion support. Preserve themes, row hit areas, keyboard focus, dividers, service navigation and copy. Run four gates and Playwright. Commit PLAN.md and these two files as task 25: underline language choices like main navigation.
+
 ## Content issues for the client
 
 - FI 46, EN 55–56 and RU 59–60 list medication and insulin. The Finnish plan updated 3 December 2026 repeats this in §2 on page 3. Section 4 on page 7 says medication services are not currently offered pending qualifications and a responsible nurse. Do not silently remove, rewrite or publish the claim as resolved.

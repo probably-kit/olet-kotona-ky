@@ -306,12 +306,30 @@ a:hover {
 }
 
 .language-panel .panel-list a:is(:hover, [aria-current], :active, :focus-visible) {
-  background: var(--language-highlight, color-mix(in srgb, var(--nav-hover) 60%, transparent));
-  color: var(--language-highlight-text, var(--nav-charcoal));
+  background: transparent;
 }
 
 .language-panel .panel-list a:focus-visible {
   outline-offset: -2px;
+}
+
+.nav-label {
+  position: relative;
+}
+
+.nav-label::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.language-panel a:is(:hover, :focus-visible, :active, [aria-current='true']) > .nav-label::after {
+  transform: scaleX(1);
 }
 
 .nav-contact-column,
@@ -376,21 +394,6 @@ a:hover {
     background-image: none;
   }
 
-  .nav-label {
-    position: relative;
-  }
-
-  .nav-label::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: -3px;
-    height: 2px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
   :is(.nav-control, .header-contact):is(
     :hover,
     :focus-visible,
@@ -400,12 +403,6 @@ a:hover {
     [data-current='true']
   ) > .nav-label::after {
     transform: scaleX(1);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .nav-label::after {
-      transition: transform 220ms ease;
-    }
   }
 
   a.nav-control .nav-icon {
@@ -523,8 +520,6 @@ a:hover {
   .language-panel {
     --language-backdrop: blur(8px);
     --language-glass: color-mix(in srgb, var(--color-linen) 72%, transparent);
-    --language-highlight: color-mix(in srgb, var(--color-slate-hover) 90%, transparent);
-    --language-highlight-text: var(--color-paper);
     position: absolute;
     inset-block-start: calc(100% + var(--header-padding-block) + var(--header-border-width));
     inset-inline-start: 50%;
@@ -543,7 +538,6 @@ a:hover {
   [data-page='home'] .language-panel {
     --language-backdrop: blur(8px) brightness(45%);
     --language-glass: transparent;
-    --language-highlight: color-mix(in srgb, var(--color-slate-hover) 60%, transparent);
     --nav-charcoal: var(--color-paper);
     --nav-hover: var(--color-slate-hover);
     --nav-border: rgb(255 254 253 / 18%);
@@ -561,6 +555,10 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .nav-label::after {
+    transition: transform 220ms ease;
+  }
+
   .header-contact {
     transition: background-size 240ms ease;
   }

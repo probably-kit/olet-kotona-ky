@@ -15,7 +15,7 @@ export function LanguageSwitcher({ lang, page, open, onSelect }: LanguageSwitche
           <li key={language}>
             <Link to={pagePath(language, page)} lang={language} hrefLang={language}
               aria-current={lang === language ? 'true' : undefined} onClick={() => onSelect(language)}>
-              {languageNames[language]}
+              <span className="nav-label">{languageNames[language]}</span>
             </Link>
           </li>
         ))}
