@@ -97,7 +97,7 @@ export function Header({ lang, page }: RouteProps) {
               <li>
                 <Link className="nav-control" to={pagePath(lang, 'home')}
                   aria-current={page === 'home' ? 'page' : undefined} onClick={() => follow('home')}>
-                  {labels.pages.home}<NavIcon name="arrow" />
+                  <span className="nav-label">{labels.pages.home}</span><NavIcon name="arrow" />
                 </Link>
               </li>
               <li>
@@ -105,7 +105,7 @@ export function Header({ lang, page }: RouteProps) {
                   data-current={page === 'services' || page === 'plan'}
                   aria-controls="services-navigation" aria-expanded={panel === 'services'}
                   onClick={() => setPanel(panel === 'services' ? null : 'services')}>
-                  {labels.pages.services}<span className="nav-chevron" aria-hidden="true" />
+                  <span className="nav-label">{labels.pages.services}</span><span className="nav-chevron" aria-hidden="true" />
                 </button>
                 <div id="services-navigation" className="services-panel" hidden={panel !== 'services'}>
                   <div className="shell services-columns">
@@ -144,7 +144,7 @@ export function Header({ lang, page }: RouteProps) {
                 <li key={item}>
                   <Link className="nav-control" to={pagePath(lang, item)}
                     aria-current={page === item ? 'page' : undefined} onClick={() => follow(item)}>
-                    {labels.pages[item]}<NavIcon name="arrow" />
+                    <span className="nav-label">{labels.pages[item]}</span><NavIcon name="arrow" />
                   </Link>
                 </li>
               ))}
@@ -153,7 +153,7 @@ export function Header({ lang, page }: RouteProps) {
                   aria-controls="language-navigation" aria-expanded={panel === 'language'}
                   onClick={() => setPanel(panel === 'language' ? null : 'language')}>
                   <NavIcon name="globe" />
-                  <span lang={lang}>{languageNames[lang]}</span>
+                  <span className="nav-label" lang={lang}>{languageNames[lang]}</span>
                   <span className="nav-chevron" aria-hidden="true" />
                 </button>
                 <LanguageSwitcher lang={lang} page={page} open={panel === 'language'}
@@ -163,7 +163,7 @@ export function Header({ lang, page }: RouteProps) {
           </nav>
           <Link className="header-contact" to={pagePath(lang, 'contact')}
             aria-current={page === 'contact' ? 'page' : undefined} onClick={() => follow('contact')}>
-            {labels.pages.contact}<NavIcon name="arrow" />
+            <span className="nav-label">{labels.pages.contact}</span><NavIcon name="arrow" />
           </Link>
         </div>
       </header>

@@ -267,14 +267,6 @@ a:hover {
   font-size: var(--text-control);
 }
 
-.nav-control:hover,
-.nav-control:active,
-.nav-control[aria-current],
-.nav-control[data-current='true'],
-.nav-control[aria-expanded='true'] {
-  background: color-mix(in srgb, var(--nav-hover) 50%, transparent);
-}
-
 .menu-toggle:hover {
   background: var(--nav-hover);
 }
@@ -361,9 +353,44 @@ a:hover {
 
   .nav-control {
     min-height: var(--target-size);
-    border-radius: 999px;
     font-size: 1.0625rem;
     white-space: nowrap;
+  }
+
+  .header-contact {
+    background-image: none;
+  }
+
+  .nav-label {
+    position: relative;
+  }
+
+  .nav-label::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  :is(.nav-control, .header-contact):is(
+    :hover,
+    :focus-visible,
+    :active,
+    [aria-current='page'],
+    [aria-expanded='true'],
+    [data-current='true']
+  ) > .nav-label::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-label::after {
+      transition: transform 220ms ease;
+    }
   }
 
   a.nav-control .nav-icon {
@@ -1120,16 +1147,16 @@ a:hover {
 }
 
 @media (width >= 1100px) {
-  [data-page='home'] .site-header .nav-control:is(:hover, :active, [aria-current], [aria-expanded='true'], [data-current='true']) {
-    background: color-mix(in srgb, var(--color-slate) 50%, transparent);
-  }
-
   [data-page='home'] .nav-chevron {
     color: inherit;
   }
 }
 
 @media (width < 1100px) {
+  .nav-control:is(:hover, :active, [aria-current], [data-current='true'], [aria-expanded='true']) {
+    background: color-mix(in srgb, var(--nav-hover) 50%, transparent);
+  }
+
   [data-page='home'] .main-nav {
     color: var(--color-ink);
   }
