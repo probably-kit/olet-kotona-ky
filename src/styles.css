@@ -301,16 +301,13 @@ a:hover {
   padding: 0 var(--space-2) var(--space-2);
 }
 
-.language-panel {
-  background: var(--color-linen);
-}
-
 .language-panel .panel-list a {
   padding-inline: var(--space-3);
 }
 
-.language-panel .panel-list a:is(:active, :focus-visible) {
-  background: var(--nav-hover);
+.language-panel .panel-list a:is(:hover, [aria-current], :active, :focus-visible) {
+  background: var(--language-highlight, color-mix(in srgb, var(--nav-hover) 60%, transparent));
+  color: var(--language-highlight-text, var(--nav-charcoal));
 }
 
 .language-panel .panel-list a:focus-visible {
@@ -524,6 +521,10 @@ a:hover {
   }
 
   .language-panel {
+    --language-backdrop: blur(8px);
+    --language-glass: color-mix(in srgb, var(--color-linen) 72%, transparent);
+    --language-highlight: color-mix(in srgb, var(--color-slate-hover) 90%, transparent);
+    --language-highlight-text: var(--color-paper);
     position: absolute;
     inset-block-start: calc(100% + var(--header-padding-block) + var(--header-border-width));
     inset-inline-start: 50%;
@@ -531,6 +532,7 @@ a:hover {
     inline-size: max-content;
     overflow: hidden;
     border-radius: 0 0 12px 12px;
+    background: color-mix(in srgb, var(--color-linen) 88%, transparent);
   }
 
   .language-panel .panel-list a {
@@ -539,11 +541,22 @@ a:hover {
   }
 
   [data-page='home'] .language-panel {
+    --language-backdrop: blur(8px) brightness(45%);
+    --language-glass: transparent;
+    --language-highlight: color-mix(in srgb, var(--color-slate-hover) 60%, transparent);
     --nav-charcoal: var(--color-paper);
     --nav-hover: var(--color-slate-hover);
     --nav-border: rgb(255 254 253 / 18%);
     --color-focus: var(--color-paper);
-    background: var(--color-ink);
+    background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+  }
+
+  @supports (backdrop-filter: blur(8px)) {
+    .language-panel,
+    [data-page='home'] .language-panel {
+      background: var(--language-glass);
+      backdrop-filter: var(--language-backdrop);
+    }
   }
 }
 
