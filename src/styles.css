@@ -100,6 +100,8 @@ a:hover {
 }
 
 .site-header {
+  --header-padding-block: 6px;
+  --header-border-width: 1px;
   position: relative;
   z-index: 3;
   --nav-border: #ddd6d1;
@@ -107,7 +109,7 @@ a:hover {
   --nav-hover: var(--color-mist);
   background: var(--color-linen);
   color: var(--nav-charcoal);
-  border-block-end: 1px solid var(--nav-border);
+  border-block-end: var(--header-border-width) solid var(--nav-border);
 }
 
 .header-top {
@@ -115,7 +117,7 @@ a:hover {
   align-items: center;
   gap: var(--space-2);
   min-height: 72px;
-  padding-block: 6px;
+  padding-block: var(--header-padding-block);
   padding-inline: var(--space-4);
 }
 
@@ -295,9 +297,24 @@ a:hover {
   flex: 1;
 }
 
-.services-columns,
-.language-panel {
+.services-columns {
   padding: 0 var(--space-2) var(--space-2);
+}
+
+.language-panel {
+  background: var(--color-linen);
+}
+
+.language-panel .panel-list a {
+  padding-inline: var(--space-3);
+}
+
+.language-panel .panel-list a:is(:active, :focus-visible) {
+  background: var(--nav-hover);
+}
+
+.language-panel .panel-list a:focus-visible {
+  outline-offset: -2px;
 }
 
 .nav-contact-column,
@@ -332,7 +349,8 @@ a:hover {
 
   .main-nav,
   .main-nav[data-open='false'] {
-    display: block;
+    display: flex;
+    align-self: stretch;
     position: static;
     overflow: visible;
     max-height: none;
@@ -489,18 +507,16 @@ a:hover {
   }
 
   .language-disclosure {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
     position: relative;
   }
 
   .language-panel {
     position: absolute;
-    inset: calc(100% + 6px) 0 auto auto;
+    inset: calc(100% + var(--header-padding-block) + var(--header-border-width)) 0 auto auto;
     min-width: 100%;
-    padding: var(--space-1);
-    border: 1px solid var(--nav-border);
-    border-radius: var(--space-2);
-    background: var(--color-paper);
-    box-shadow: 0 6px 18px #25263124;
   }
 }
 
@@ -521,8 +537,7 @@ a:hover {
     transition: transform 150ms ease;
   }
 
-  .services-panel:not([hidden]),
-  .language-panel:not([hidden]) {
+  .services-panel:not([hidden]) {
     animation: settle 160ms ease-out both;
   }
 
