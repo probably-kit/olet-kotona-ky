@@ -18,10 +18,10 @@ export function Home({ lang }: LocaleProps) {
       <section className="home-hero">
         <img
           className="home-photo"
-          src={`${import.meta.env.BASE_URL}photos/window.webp`}
+          src={`${import.meta.env.BASE_URL}photos/closeup-support-hands.webp`}
           alt=""
-          width={1672}
-          height={941}
+          width={2100}
+          height={1400}
           fetchPriority="high"
         />
         <div className="shell hero-content">

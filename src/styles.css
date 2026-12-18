@@ -7,7 +7,7 @@
   --color-slate-hover: #485874;
   --color-mist: #e2e6ed;
   --color-accent: #853247;
-  --color-accent-hover: #682438;
+  --color-accent-hover: #8088866D;
   --color-focus: var(--color-accent);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -157,12 +157,11 @@ a:hover {
 }
 
 .header-contact {
-  background-color: var(--color-accent);
   background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover));
   background-position: left center;
   background-repeat: no-repeat;
   background-size: 0 100%;
-  color: var(--color-paper);
+  color: inherit;
   font-size: 1rem;
   font-weight: 700;
   border-radius: 999px;
