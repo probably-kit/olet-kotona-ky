@@ -11,7 +11,7 @@ export function Services({ lang }: LocaleProps) {
       <ServiceList lang={lang} overview={false} />
       <Passage lang={lang} {...passages[lang].planReference} />
       <Link className="service-plan-link" to={pagePath(lang, 'plan')}>
-        {copy[lang].pages.plan}
+        <span className="nav-label">{copy[lang].pages.plan}</span>
       </Link>
       <div className="service-photos">
         <img className="page-photo" src={`${import.meta.env.BASE_URL}photos/woodland.webp`} alt="" width={504} height={625} loading="lazy" />

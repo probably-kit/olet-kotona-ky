@@ -328,7 +328,8 @@ a:hover {
   transform-origin: left center;
 }
 
-.language-panel a:is(:hover, :focus-visible, :active, [aria-current='true']) > .nav-label::after {
+.language-panel a:is(:hover, :focus-visible, :active, [aria-current='true']) > .nav-label::after,
+.service-plan-link:is(:hover, :focus-visible, :active) > .nav-label::after {
   transform: scaleX(1);
 }
 
@@ -604,18 +605,12 @@ a:hover {
 .passage {
   max-width: var(--prose-width);
   margin: 0;
-  white-space: pre-wrap;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
 .passage + .passage {
   margin-block-start: var(--space-6);
-}
-
-[data-page='about'] .passage:is([data-passage-lang='fi'], [data-passage-lang='ru']),
-.home-overview .passage:is([data-passage-lang='fi'], [data-passage-lang='ru']) {
-  white-space: normal;
-  text-wrap: pretty;
 }
 
 .about-photo {
@@ -676,7 +671,6 @@ a:hover {
 
 .call-link,
 .plan-links a,
-.service-plan-link,
 .home-services-link {
   display: inline-flex;
   align-items: center;
@@ -694,7 +688,6 @@ a:hover {
 }
 
 .plan-links a[download]:hover,
-.service-plan-link:hover,
 .home-services-link:hover {
   background: var(--color-mist);
 }
@@ -726,6 +719,22 @@ a:hover {
 .service-plan-link,
 .home-services-link {
   --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+}
+
+.service-plan-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-size);
+  padding-block: var(--space-2);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.service-plan-link:hover {
+  text-decoration: none;
 }
 
 .site-footer {

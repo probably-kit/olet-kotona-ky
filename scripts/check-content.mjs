@@ -159,7 +159,7 @@ try {
     assertRenderedPassages(servicesPath, servicesMain, language, source, [serviceLead, ...serviceItems, planReference])
     const serviceList = servicesMain.match(/<ul class="service-list">(.*?)<\/ul>/su)?.[1] ?? ''
     assert.equal([...serviceList.matchAll(/<li><p class="passage"/gu)].length, 10, `${servicesPath} service item count`)
-    const planLink = servicesMain.match(/<a class="service-plan-link" href="([^"]+)"[^>]*>(.*?)<\/a>/u)
+    const planLink = servicesMain.match(/<a class="service-plan-link" href="([^"]+)"[^>]*><span class="nav-label">(.*?)<\/span><\/a>/u)
     assert.deepEqual(planLink?.slice(1), [`/${language}/omavalvonta`, escapeHtml(copy[language].pages.plan)])
 
     const [first, second, ...rest] = slices
