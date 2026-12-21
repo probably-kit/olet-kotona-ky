@@ -1166,8 +1166,16 @@ a:hover {
 }
 
 .page-banner {
-  background: linear-gradient(#25263175, #252631d9), url('/photos/birch.webp') center / cover, var(--color-slate);
+  --page-banner-photo: url('/photos/birch.webp');
+  --page-banner-position: center;
+  background: linear-gradient(#25263175, #252631d9),
+    var(--page-banner-photo) var(--page-banner-position) / cover, var(--color-slate);
   padding-block: clamp(2.5rem, 8vw, 8rem);
+}
+
+.site-layout:is([data-page='about'], [data-page='services'], [data-page='payment'], [data-page='contact']) .page-banner {
+  --page-banner-photo: url('/photos/anne-nygard-OGSGDBvycwo.webp');
+  --page-banner-position: center 32%;
 }
 
 .page-banner h1 {
