@@ -29,10 +29,46 @@ function renderEnglish(start: number, text: string) {
   })
 }
 
+function renderFinnish(start: number, text: string) {
+  switch (start) {
+    case 18:
+      return text.replace('muistisairauksien', 'muistisairaiden').replace('perus itsehoitoa', 'perusitsehoitoa')
+    case 25:
+      return text.replace('säpsähtää', 'säpsähdä').replace('aamutoimiin', 'aamutoimia')
+        .replace('peitellyt häntä', 'peitellyt hänet').replace('jonka leikkasin', 'jonka hiukset leikkasin')
+    case 35:
+      return text.replace('suuri kokemusta', 'suurta kokemusta').replace(/tältä\r?\nalalta kin/u, 'tältäkin alalta')
+    case 52:
+      return text.replace('kevyt ja perusteellinen', 'kevyt tai perusteellinen')
+    default:
+      return text
+  }
+}
+
+function renderRussian(start: number, text: string) {
+  switch (start) {
+    case 10:
+      return text.replace(/санитарно-\r?\nгигиенических/u, 'санитарно-гигиенических')
+    case 35:
+      return text.replace(
+        /Или, когда подстриженный тобой\r?\n\r?\nвчера жилец с радостью сообщает тебе сегодня, что это его дочь приходила\r?\nвчера и подстригла его\./u,
+        'Или, когда подстриженный мной вчера жилец с радостью сообщает мне сегодня, что вчера приходила его дочь и подстригла его.',
+      )
+    default:
+      return text
+  }
+}
+
+const renderPassage = {
+  en: renderEnglish,
+  fi: renderFinnish,
+  ru: renderRussian,
+}
+
 export function Passage({ lang, start, end, text }: PassageProps) {
   return (
     <p className="passage" data-passage-lang={lang} data-passage-start={start} data-passage-end={end}>
-      {lang === 'en' ? renderEnglish(start, text) : text}
+      {renderPassage[lang](start, text)}
     </p>
   )
 }

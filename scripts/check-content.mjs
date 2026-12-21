@@ -60,6 +60,28 @@ function assertRenderedPassages(path, main, language, source, slices) {
     lines[38] = lines[38].replace('&amp;#39;', '&#x27;')
     lines[72] = lines[72].replace('`', '')
   }
+  if (language === 'fi') {
+    lines[18] = lines[18].replace('muistisairauksien', 'muistisairaiden')
+    lines[19] = lines[19].replace('perus itsehoitoa', 'perusitsehoitoa')
+    lines[25] = lines[25].replace('säpsähtää', 'säpsähdä')
+    lines[26] = lines[26].replace('aamutoimiin', 'aamutoimia')
+    lines[27] = lines[27].replace('häntä', 'hänet')
+    lines[28] = lines[28].replace('jonka leikkasin', 'jonka hiukset leikkasin')
+    lines[35] = lines[35].replace('suuri', 'suurta')
+    lines[36] = lines[36].replace(/tältä\r?\n$/u, 'tältäkin alalta')
+    lines[37] = lines[37].replace(/^alalta kin\./u, '.')
+    lines[51] = lines[51].replace('kevyt ja perusteellinen', 'kevyt tai perusteellinen')
+  }
+  if (language === 'ru') {
+    lines[11] = lines[11].replace(/санитарно-\r?\n$/u, 'санитарно-')
+    lines[38] = lines[38].replace(
+      /Или, когда подстриженный тобой\r?\n$/u,
+      'Или, когда подстриженный мной вчера жилец с радостью сообщает мне сегодня, что вчера приходила его дочь и подстригла его.',
+    )
+    lines[39] = ''
+    lines[40] = ''
+    lines[41] = lines[41].replace(/^вчера и подстригла его\./u, '')
+  }
 
   const rendered = [...main.matchAll(/<p class="passage" data-passage-lang="(\w+)" data-passage-start="(\d+)" data-passage-end="(\d+)">(.*?)<\/p>/gsu)]
   assert.equal(rendered.length, slices.length, `${path} passage count`)

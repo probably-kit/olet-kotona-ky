@@ -612,6 +612,12 @@ a:hover {
   margin-block-start: var(--space-6);
 }
 
+[data-page='about'] .passage:is([data-passage-lang='fi'], [data-passage-lang='ru']),
+.home-overview .passage:is([data-passage-lang='fi'], [data-passage-lang='ru']) {
+  white-space: normal;
+  text-wrap: pretty;
+}
+
 .about-photo {
   max-width: 20rem;
   margin-block: var(--space-6);
