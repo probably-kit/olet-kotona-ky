@@ -87,7 +87,8 @@ function assertRenderedPassages(path, main, language, source, slices) {
   assert.equal(rendered.length, slices.length, `${path} passage count`)
   for (const [index, { start, end }] of slices.entries()) {
     assert.deepEqual(rendered[index].slice(1), [
-      language, String(start), String(end), lines.slice(start - 1, end).join(''),
+      language, String(start), String(end),
+      lines.slice(start - 1, end).join('').replace(/[^\S\r\n]*(?:\r?\n[^\S\r\n]*)+/gu, ' ').trim(),
     ], `${path} rendered lines ${start}–${end}`)
   }
 }

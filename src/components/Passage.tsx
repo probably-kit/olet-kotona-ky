@@ -9,20 +9,25 @@ interface PassageProps {
 }
 
 function renderEnglish(start: number, text: string) {
-  return text.split(/(?<=\n)/u).map((line, index) => {
-    switch (start + index) {
+  const lines = text.split(/\r?\n/u)
+    .map((line, index) => ({ number: start + index, text: line.trim() }))
+    .filter((line) => line.text.length > 0)
+
+  return lines.map(({ number, text: lineText }, index) => {
+    const line = index === 0 ? lineText : ` ${lineText}`
+    switch (number) {
       case 20: {
         const [before, after] = line.split('*lähihoitaja*')
         return after === undefined
           ? line
-          : <Fragment key={index}>{before}<em>lähihoitaja</em>{after}</Fragment>
+          : <Fragment key={number}>{before}<em>lähihoitaja</em>{after}</Fragment>
       }
       case 29:
         return line.replaceAll('&quot;', '"')
       case 39:
         return line.replaceAll('&#39;', "'")
       case 73:
-        return line.replace(/`(?=\r?\n?$)/u, '')
+        return line.replace(/`$/u, '')
       default:
         return line
     }
@@ -59,16 +64,17 @@ function renderRussian(start: number, text: string) {
   }
 }
 
-const renderPassage = {
-  en: renderEnglish,
-  fi: renderFinnish,
-  ru: renderRussian,
+function renderPassage(lang: Lang, start: number, text: string) {
+  if (lang === 'en') return renderEnglish(start, text)
+
+  const corrected = lang === 'fi' ? renderFinnish(start, text) : renderRussian(start, text)
+  return corrected.split(/\r?\n/u).map((line) => line.trim()).filter(Boolean).join(' ')
 }
 
 export function Passage({ lang, start, end, text }: PassageProps) {
   return (
     <p className="passage" data-passage-lang={lang} data-passage-start={start} data-passage-end={end}>
-      {renderPassage[lang](start, text)}
+      {renderPassage(lang, start, text)}
     </p>
   )
 }

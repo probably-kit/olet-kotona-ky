@@ -605,7 +605,7 @@ a:hover {
 .passage {
   max-width: var(--prose-width);
   margin: 0;
-  text-wrap: pretty;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 

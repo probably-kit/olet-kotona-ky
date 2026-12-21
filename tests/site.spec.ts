@@ -51,6 +51,36 @@ for (const lang of languages) {
   }
 }
 
+test('English About paragraphs fill mobile lines without source line breaks', async ({ page }) => {
+  await page.setViewportSize({ width: 448, height: 900 })
+  await page.goto('/en/about')
+  await page.addStyleTag({ content: 'main .passage { font-size: 22.5px }' })
+
+  const paragraph = page.locator('main .passage').first()
+  await expect(paragraph).toBeVisible()
+  await expect(paragraph).toHaveCSS('white-space', 'normal')
+  expect(await paragraph.textContent()).not.toMatch(/[\r\n]/u)
+
+  const lines = await paragraph.evaluate((element) => {
+    const wordsByLine = new Map<number, string[]>()
+    const nodes = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+    const range = document.createRange()
+    for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+      for (const word of (node.textContent ?? '').matchAll(/\S+/gu)) {
+        range.setStart(node, word.index)
+        range.setEnd(node, word.index + word[0].length)
+        const top = range.getBoundingClientRect().top
+        const words = wordsByLine.get(top) ?? []
+        words.push(word[0])
+        wordsByLine.set(top, words)
+      }
+    }
+    return Array.from(wordsByLine.values(), (words) => words.join(' '))
+  })
+  expect(lines.length).toBeGreaterThan(1)
+  expect(lines.slice(0, -1)).not.toContain('and')
+})
+
 test('loads the supplied photos with the expected dimensions and decorative text alternatives', async ({ page }) => {
   const photosByPage = {
     '': ['closeup-support-hands', 'kitchen'],
